@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دليل تثبيت OpenCode للمبتدئين خطوة بخطوة | بن زيد</title>
+
+  <!-- Google Fonts: Tajawal, JetBrains Mono, Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            arabic: ['Tajawal', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0b1120',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #0b1120;
+      color: #f1f5f9;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 18px; /* حجم خط أساسي أكبر ومريح جداً للقراءة */
+      line-height: 1.8;
+    }
+    .font-mono-en {
+      font-family: 'JetBrains Mono', monospace;
+      direction: ltr;
+      display: inline-block;
+    }
+    .step-card {
+      background: rgba(15, 23, 42, 0.85);
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      border-radius: 1.5rem;
+      transition: all 0.2s ease;
+    }
+    .step-card:hover {
+      border-color: rgba(56, 189, 248, 0.4);
+      box-shadow: 0 12px 35px -10px rgba(56, 189, 248, 0.15);
+    }
+    .big-badge {
+      width: 3.25rem;
+      height: 3.25rem;
+      font-size: 1.5rem;
+    }
+    @media print {
+      body { background: #ffffff !important; color: #000000 !important; font-size: 14px !important; }
+      .no-print { display: none !important; }
+      .step-card { border: 1px solid #94a3b8 !important; background: none !important; color: #000 !important; }
+    }
+  </style>
+</head>
+<body class="selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- شريط علوي أنيق وكبير -->
+  <header class="no-print border-b border-white/10 bg-slate-950/80 sticky top-0 z-50 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-5 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span class="w-10 h-10 rounded-xl bg-sky-500/20 border border-sky-400/40 flex items-center justify-center font-bold text-sky-400 text-lg">MB</span>
+        <div>
+          <span class="text-base font-extrabold text-white block">benzeid.me</span>
+          <span class="text-xs text-slate-400">دليل مبسط جداً للطلبة والمبتدئين</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button id="downloadHtml" type="button" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-sm font-bold text-slate-200 transition-colors flex items-center gap-2">
+          <i data-lucide="download" class="w-4 h-4 text-sky-400"></i>
+          <span>تحميل الصفحة</span>
+        </button>
+        <button id="savePdf" type="button" class="px-4 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sm font-bold text-sky-300 transition-colors flex items-center gap-2">
+          <i data-lucide="printer" class="w-4 h-4"></i>
+          <span>طباعة / حفظ PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="max-w-4xl mx-auto px-5 py-12 space-y-12">
+
+    <!-- العنوان الرئيسي والتمهيد -->
+    <section class="text-center space-y-4">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-sm font-bold text-sky-300">
+        <i data-lucide="smile" class="w-4 h-4 text-sky-400"></i>
+        <span>لا تقلق: لا تحتاج لأي خبرة سابقة في الحاسوب!</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-black text-white leading-tight">
+        كيف تثبت برنامج <span class="text-sky-400 font-mono-en">OpenCode</span> على حاسوبك بسهولة؟
+      </h1>
+
+      <p class="text-lg sm:text-xl text-slate-300 max-w-2xl mx-auto">
+        اتبع هذه الخطوات بالترتيب تماماً كما تتبع وصفة طعام بسيطة. اضغط فقط حيث نخبرك، وستجد كل شيء يعمل أمامك.
+      </p>
+    </section>
+
+    <!-- تحذير الأمان بأسلوب مبسط جداً -->
+    <section class="p-6 sm:p-7 rounded-2xl bg-amber-500/10 border-2 border-amber-500/30 flex items-start gap-4">
+      <div class="w-12 h-12 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
+        <i data-lucide="shield-alert" class="w-7 h-7"></i>
+      </div>
+      <div class="space-y-1.5">
+        <h2 class="text-xl font-black text-white">نصيحة ذهبية بسيطة جداً قبل أن نبدأ:</h2>
+        <p class="text-base text-slate-200">
+          هذا البرنامج مثل <strong>"المساعد الآلي الذكي"</strong>، يمكنه كتابة وقراءة الملفات. حتى لا يلمس صورك أو ملفاتك الشخصية، سنقوم بعمل <strong>مجلد أصفر جديد فارغ خاص به</strong> ونجعله يعمل داخله فقط.
+        </p>
+      </div>
+    </section>
+
+    <!-- الخطوة 1: تنزيل Node.js -->
+    <section class="step-card p-6 sm:p-8 space-y-6">
+      <div class="flex items-center gap-4 border-b border-white/10 pb-5">
+        <span class="big-badge rounded-2xl bg-emerald-500/20 border-2 border-emerald-400/40 text-emerald-400 font-black flex items-center justify-center shrink-0">1</span>
+        <div>
+          <h3 class="text-2xl font-black text-white">الخطوة الأولى: تنزيل المحرك (Node.js)</h3>
+          <p class="text-sm text-slate-400">برنامج مجاني رسمي تحتاجه الويندوز لتشغيل الذكاء الاصطناعي</p>
+        </div>
+      </div>
+
+      <div class="space-y-4 text-base sm:text-lg">
+        <div class="flex items-start gap-3">
+          <i data-lucide="mouse-pointer-click" class="w-6 h-6 text-emerald-400 shrink-0 mt-1"></i>
+          <div>
+            <span>1. ادخل إلى هذا الرابط الرسمي بالضغط عليه: </span>
+            <a href="https://nodejs.org/en/download" target="_blank" class="inline-flex items-center gap-1 text-emerald-400 underline font-bold hover:text-emerald-300">
+              <span>nodejs.org/en/download</span>
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3">
+          <i data-lucide="mouse-pointer-click" class="w-6 h-6 text-emerald-400 shrink-0 mt-1"></i>
+          <span>2. اضغط مباشرة على الزر الأخضر الكبير المكتوب عليه <strong>Windows Installer (.msi)</strong>:</span>
+        </div>
+
+        <!-- شكل الزر كما يظهر تماماً في الموقع -->
+        <div class="p-6 rounded-2xl bg-slate-950 border border-white/10 text-center space-y-2">
+          <div class="text-xs text-slate-400 mb-2 font-mono">اضغط على الزر الذي يشبه هذا تماماً:</div>
+          <a href="https://nodejs.org/en/download" target="_blank" class="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-[#215732] hover:bg-[#2a7040] text-white font-extrabold text-lg shadow-xl shadow-emerald-950/80 transition-transform hover:scale-105">
+            <i data-lucide="download-cloud" class="w-6 h-6"></i>
+            <span>Windows Installer (.msi)</span>
+          </a>
+        </div>
+
+        <div class="flex items-start gap-3">
+          <i data-lucide="check-circle" class="w-6 h-6 text-emerald-400 shrink-0 mt-1"></i>
+          <span>3. بعد اكتمال التحميل، افتح الملف المحمل واضغط <span class="font-mono-en bg-slate-800 px-2 py-0.5 rounded text-white font-bold">Next</span> ثم <span class="font-mono-en bg-slate-800 px-2 py-0.5 rounded text-white font-bold">Next</span> حتى ينتهي التثبيت، ثم اضغط <span class="font-mono-en bg-slate-800 px-2 py-0.5 rounded text-white font-bold">Finish</span>.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- الخطوة 2: تثبيت OpenCode -->
+    <section class="step-card p-6 sm:p-8 space-y-6">
+      <div class="flex items-center gap-4 border-b border-white/10 pb-5">
+        <span class="big-badge rounded-2xl bg-sky-500/20 border-2 border-sky-400/40 text-sky-400 font-black flex items-center justify-center shrink-0">2</span>
+        <div>
+          <h3 class="text-2xl font-black text-white">الخطوة الثانية: نسخ ولصق أمر التثبيت</h3>
+          <p class="text-sm text-slate-400">سنطلب من الحاسوب تنزيل برنامج OpenCode بكلمة واحدة</p>
+        </div>
+      </div>
+
+      <div class="space-y-4 text-base sm:text-lg">
+        <p class="text-slate-200">
+          اضغط على زر <strong>"انسخ الأمر"</strong> الأزرق بالأسفل لنسخ الكلمة السحرية:
+        </p>
+
+        <!-- صندوق النسخ البارز جداً والكبير -->
+        <div class="p-5 rounded-2xl bg-slate-950 border-2 border-sky-500/40 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <code class="text-sky-300 font-mono-en text-lg sm:text-xl font-bold tracking-wider select-all">
+            npm install -g @opencode/cli
+          </code>
+          <button class="copy-btn w-full sm:w-auto px-6 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-base transition-all flex items-center justify-center gap-2 shrink-0 shadow-lg shadow-sky-500/20" data-copy="npm install -g @opencode/cli">
+            <i data-lucide="copy" class="w-5 h-5"></i>
+            <span>انسخ الأمر بنقرة واحدة</span>
+          </button>
+        </div>
+
+        <div class="space-y-3 pt-2">
+          <h4 class="font-bold text-white text-lg">الآن، أين نلصق هذا الأمر؟</h4>
+          <ol class="space-y-2 list-decimal list-inside text-slate-300">
+            <li>اضغط على علامة البحث في أسفل شاشة الويندوز، واكتب: <span class="font-mono-en bg-slate-800 px-2 py-0.5 rounded text-white font-bold">cmd</span>.</li>
+            <li>ستظهر لك شاشة سوداء اسمها <strong>Command Prompt</strong>، اضغط عليها وافتحها.</li>
+            <li>اضغط <strong>بالزر الأيمن للفأرة (Right-Click)</strong> داخل الشاشة السوداء ليلتصق الأمر تلقائياً، ثم اضغط على زر <strong class="text-white">Enter</strong> في لوحة المفاتيح.</li>
+            <li>انتظر دقيقة واحدة حتى يتوقف الكلام وتظهر لك رسالة نجاح.</li>
+            <li><strong>الآن: أغلق هذه الشاشة السوداء بالضغط على علامة (X) الحمراء.</strong></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- الخطوة 3: العزل الأمني وتشغيل البرنامج -->
+    <section class="step-card p-6 sm:p-8 space-y-6">
+      <div class="flex items-center gap-4 border-b border-white/10 pb-5">
+        <span class="big-badge rounded-2xl bg-purple-500/20 border-2 border-purple-400/40 text-purple-400 font-black flex items-center justify-center shrink-0">3</span>
+        <div>
+          <h3 class="text-2xl font-black text-white">الخطوة الثالثة: تشغيل البرنامج بأمان (الحيلة السهلة)</h3>
+          <p class="text-sm text-slate-400">حركة بسيطة يفعلها المبرمجون لفتح البرنامج داخل مجلد خاص به</p>
+        </div>
+      </div>
+
+      <div class="space-y-6 text-base sm:text-lg">
+        
+        <!-- المرحلة A -->
+        <div class="p-5 rounded-2xl bg-slate-950 border border-white/10 space-y-2">
+          <div class="font-bold text-purple-400 text-lg flex items-center gap-2">
+            <i data-lucide="folder-plus" class="w-5 h-5"></i>
+            <span>أ) أنشئ مجلداً جديداً على سطح المكتب (Desktop):</span>
+          </div>
+          <p class="text-slate-300 text-sm sm:text-base">
+            اضغط بالزر الأيمن للفأرة في أي مكان فارغ على سطح المكتب &larr; اختر <strong>New</strong> &larr; ثم <strong>Folder</strong>. سمه مثلاً: <span class="font-mono-en bg-slate-800 px-2 py-0.5 rounded text-white font-bold">my-project</span> ثم افتحه بالنقر المزدوج.
+          </p>
+        </div>
+
+        <!-- المرحلة B: سر شريط المسار -->
+        <div class="p-5 rounded-2xl bg-slate-950 border border-white/10 space-y-3">
+          <div class="font-bold text-sky-400 text-lg flex items-center gap-2">
+            <i data-lucide="navigation" class="w-5 h-5"></i>
+            <span>ب) الحركة السحرية في شريط العنوان (Path Bar):</span>
+          </div>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            عندما تكون داخل المجلد، انظر لأعلى النافذة عند المكان المكتوب فيه مسار المجلد. اضغط هناك بالماوس في الفراغ، سيتحدد الكلام بالأزرق:
+          </p>
+
+          <!-- محاكاة توضيحية لشريط الويندوز -->
+          <div class="p-4 rounded-xl bg-slate-900 border-2 border-dashed border-sky-400/50 space-y-2">
+            <div class="text-xs text-slate-400 font-mono">1. اضغط هنا بالماوس واكتب cmd ثم اضغط زر Enter:</div>
+            <div class="p-3 rounded-lg bg-black font-mono-en text-sm sm:text-base text-white flex items-center justify-between border border-white/20">
+              <span class="text-sky-300 font-bold">cmd</span>
+              <span class="text-xs bg-sky-500/20 text-sky-300 px-2 py-1 rounded">اضغط Enter بعد كتابتها</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- المرحلة C -->
+        <div class="p-5 rounded-2xl bg-slate-950 border border-white/10 space-y-3">
+          <div class="font-bold text-emerald-400 text-lg flex items-center gap-2">
+            <i data-lucide="play" class="w-5 h-5"></i>
+            <span>ج) تشغيل البرنامج فوراً:</span>
+          </div>
+          <p class="text-slate-300 text-sm sm:text-base">
+            ستفتح لك الشاشة السوداء مباشرة داخل مجلدك المحمي. اكتب فيها هذه الكلمة فقط واضغط <strong>Enter</strong>:
+          </p>
+
+          <div class="p-4 rounded-xl bg-black border border-emerald-500/40 flex items-center justify-between">
+            <span class="font-mono-en text-emerald-400 text-xl font-black">opencode</span>
+            <span class="text-xs font-mono text-slate-400">ثم اضغط زر Enter</span>
+          </div>
+
+          <div class="text-emerald-400 text-sm font-bold flex items-center gap-1.5 pt-1">
+            <i data-lucide="check" class="w-4 h-4"></i>
+            <span>مبروك! لقد فتح برنامج OpenCode بنجاح وهو الآن جاهز لمساعدتك!</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- الخطوة 4: ما هي هذه النماذج؟ (بأبسط تشبيه ممكن) -->
+    <section class="step-card p-6 sm:p-8 space-y-6">
+      <div class="flex items-center gap-4 border-b border-white/10 pb-5">
+        <span class="big-badge rounded-2xl bg-amber-500/20 border-2 border-amber-400/40 text-amber-400 font-black flex items-center justify-center shrink-0">4</span>
+        <div>
+          <h3 class="text-2xl font-black text-white">فهم بسيط جداً: ما هي هذه الأسماء (Models)؟</h3>
+          <p class="text-sm text-slate-400">تشبيه بسيط لشرح ما يظهر لك في الشاشة</p>
+        </div>
+      </div>
+
+      <p class="text-base sm:text-lg text-slate-200 leading-relaxed">
+        عندما يفتح البرنامج، ستراه يذكر أسماء مثل <strong>Claude 3.7</strong> أو <strong>GPT-4</strong>. اعتبر هذه الأسماء مثل <strong>"أنواع السيارات"</strong>:
+      </p>
+
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div class="p-5 rounded-2xl bg-slate-950 border border-purple-500/30 space-y-2">
+          <div class="font-bold text-purple-300 text-lg">1. النماذج الكبيرة (مثل الشاحنة القوية)</div>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            مثل <strong>Claude Opus</strong> أو <strong>Claude Sonnet</strong>. هذه نماذج فائقة الذكاء، تفهم الأكواد الصعبة والمشاريع الكبيرة وتكتب حلولاً متقنة جداً.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-slate-950 border border-sky-500/30 space-y-2">
+          <div class="font-bold text-sky-300 text-lg">2. النماذج السريعة (مثل الدراجة الخفيفة)</div>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            مثل <strong>Claude Haiku</strong> أو <strong>GPT-4o-mini</strong>. هذه نماذج سريعة وخفيفة جداً، ممتازة للأسئلة السريعة والشروحات البسيطة.
+          </p>
+        </div>
+      </div>
+
+      <div class="p-4 rounded-xl bg-slate-900 border border-white/10 text-xs sm:text-sm text-slate-300">
+        💡 <strong>معلومة إضافية للطلبة:</strong> إذا لم تكن تملك اشتراكاً أو مفتاحاً للذكاء الاصطناعي، يمكنك مستقبلاً ربطه ببرنامج مجاني اسمه <strong>Ollama</strong> يعمل مباشرة داخل حاسوبك بدون إنترنت وبدون أي دفع.
+      </div>
+    </section>
+
+    <!-- قائمة التأكد النهائية -->
+    <section class="p-6 sm:p-8 rounded-3xl bg-slate-950 border border-white/10 space-y-4">
+      <h3 class="text-xl font-black text-white flex items-center gap-2">
+        <i data-lucide="list-checks" class="w-6 h-6 text-sky-400"></i>
+        <span>ملخص كل ما فعلناه في 3 أسطر:</span>
+      </h3>
+      
+      <div class="space-y-3 text-base text-slate-200">
+        <div class="flex items-center gap-3">
+          <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 font-bold flex items-center justify-center text-xs shrink-0">✓</span>
+          <span>حملنا <strong>Node.js</strong> بالضغط على الزر الأخضر في الموقع الرسمي.</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 font-bold flex items-center justify-center text-xs shrink-0">✓</span>
+          <span>فتحنا الشاشة السوداء ولصقنا أمر <code class="font-mono-en text-sky-300 text-sm font-bold">npm install -g @opencode/cli</code>.</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 font-bold flex items-center justify-center text-xs shrink-0">✓</span>
+          <span>أنشأنا مجلداً خاصاً بنا، وكتبنا في شريط المسار <code class="font-mono-en text-white bg-slate-800 px-1 rounded">cmd</code> ثم كتبنا <code class="font-mono-en text-emerald-300 font-bold">opencode</code>.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- الفوتر الأكاديمي -->
+    <footer class="pt-6 border-t border-white/10 text-center space-y-2 text-slate-400 text-sm">
+      <div class="font-bold text-white text-base">
+        إعداد أ. بن زيد محمد جهاد — <a href="https://benzeid.me" target="_blank" class="text-sky-400 hover:underline font-mono-en font-bold">benzeid.me</a>
+      </div>
+      <p class="text-xs text-slate-500">
+        جامعة محمد خيضر بسكرة • مادة الذكاء الاصطناعي وهندسة البرمجيات
+      </p>
+    </footer>
+
+  </main>
+
+  <!-- سكربت الأزرار التفاعلية -->
+  <script>
+    // تفعيل الأيقونات
+    lucide.createIcons();
+
+    // زر تحميل الصفحة بصيغة HTML كاملة
+    document.getElementById('downloadHtml').addEventListener('click', function () {
+      const source = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([source], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'opencode-guide-simple.html';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+    // زر الطباعة وحفظ PDF
+    document.getElementById('savePdf').addEventListener('click', function () {
+      window.print();
+    });
+
+    // أزرار نسخ الأوامر مع إشعار بصري لطيف
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', function () {
+        const text = btn.getAttribute('data-copy') || '';
+        const originalHTML = btn.innerHTML;
+
+        navigator.clipboard.writeText(text).then(() => {
+          btn.innerHTML = '<span>✓ تم النسخ بنجاح!</span>';
+          btn.classList.remove('bg-sky-500', 'hover:bg-sky-400');
+          btn.classList.add('bg-emerald-500', 'text-white');
+
+          setTimeout(() => {
+            btn.innerHTML = originalHTML;
+            btn.classList.remove('bg-emerald-500', 'text-white');
+            btn.classList.add('bg-sky-500', 'hover:bg-sky-400');
+            lucide.createIcons();
+          }, 2000);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
